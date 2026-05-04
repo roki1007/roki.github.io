@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>测测你的多巴胺指数✨</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Microsoft YaHei', sans-serif;
+      background: #fff5f8;
+      background-image: radial-gradient(#ffcce0 10%, transparent 11%),
+                        radial-gradient(#ffcce0 10%, transparent 11%);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: #333;
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      max-width: 420px;
+      width: 100%;
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 20px rgba(255, 102, 153, 0.15);
+    }
+    h1 {
+      color: #ff6699;
+      text-align: center;
+      margin-top: 0;
+      font-size: 24px;
+    }
+    .desc {
+      text-align: center;
+      color: #999;
+      margin-bottom: 24px;
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .option {
+      background: #fff0f5;
+      border: 1px solid #ffcce0;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .option:hover {
+      background: #ffe4ec;
+    }
+    .option.selected {
+      background: #ff6699;
+      color: white;
+      border-color: #ff6699;
+    }
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff6699, #ff85a2);
+      color: white;
+      border: none;
+      border-radius: 24px;
+      padding: 14px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    #result {
+      display: none;
+      text-align: center;
+    }
+    #resultTitle {
+      color: #ff6699;
+      font-size: 20px;
+    }
+    #copyBtn {
+      background: #ffcce0;
+      color: #ff6699;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="start">
+      <h1>测测你的多巴胺指数✨</h1>
+      <p class="desc">10道趣味题，测出你的专属快乐状态</p >
+      <button class="btn" onclick="startTest()">开始测试</button>
+    </div>
+
+    <div id="questions" style="display: none;"></div>
+
+    <div id="result">
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p >
+      <button class="btn" onclick="restartTest()">再测一次</button>
+      <button class="btn" id="copyBtn" onclick="copyResult()">复制结果分享</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "周末天气超好，你更想？", o: ["宅家躺平发呆", "出门逛展探店", "约朋友野餐", "改造房间小角落"] },
+      { q: "看到可爱的小物件，你会？", o: ["看看就好", "多看几眼被治愈", "果断拿下", "脑补100种用法"] },
+      { q: "穿搭想加一点色彩，你会选？", o: ["黑白灰不出错", "小面积亮色点缀", "大胆穿彩色单品", "从头到脚多巴胺配色"] },
+      { q: "累到不行时，最能回血的是？", o: ["睡一觉", "吃顿好吃的", "整理房间摆弄小物", "涂涂画画做手工"] },
+      { q: "朋友跟你分享开心事，你会？", o: ["礼貌回应", "跟着一起笑", "被感染一起分享细节", "当场一起脑洞畅想"] },
+      { q: "你对改变日常的态度是？", o: ["不喜欢变动", "偶尔尝试小变化", "主动找新鲜事", "越折腾越快乐"] },
+      { q: "刷到好看的新品，你的反应？", o: ["看看不种草", "觉得有意思收藏", "被戳中审美想买", "脑补100种搭配场景"] },
+      { q: "你心中的快乐是什么样的？", o: ["安稳平静没烦恼", "偶尔有小惊喜", "被小事轻易治愈", "靠想象力创造快乐"] },
+      { q: "看到空白笔记本，你会？", o: ["写待办清单", "贴满贴纸装饰", "写随笔/画涂鸦", "写小故事/画小画"] },
+      { q: "给你的生活选一个关键词？", o: ["安稳", "治愈", "鲜活", "想象"] }
+    ];
+
+    const results = [
+      { t: "多巴胺指数 ★★☆☆☆ | 佛系治愈型", txt: "你的快乐很温和，像慢慢融化的棉花糖，自带松弛治愈感✨" },
+      { t: "多巴胺指数 ★★★☆☆ | 日常小确幸型", txt: "你是生活里的快乐捕手，总能被路边小花、可爱小物戳中，自带温柔滤镜🌸" },
+      { t: "多巴胺指数 ★★★★☆ | 活力鲜活型", txt: "你的快乐自带感染力！对新鲜事物充满热情，多巴胺像春日阳光一样明亮☀️" },
+      { t: "多巴胺指数 ★★★★★ | 想象创造型", txt: "你的想象力就是顶级多巴胺！能从日常里开出脑洞，是自带创意滤镜的生活玩家🎨" }
+    ];
+
+    let currentQ = 0;
+    let scores = [0, 0, 0, 0];
+
+    function startTest() {
+      document.getElementById("start").style.display = "none";
+      document.getElementById("questions").style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQ];
+      let html = `<div class="question"><h3>${currentQ + 1}. ${q.q}</h3>`;
+      q.o.forEach((opt, i) => {
+        html += `<div class="option" onclick="selectOption(${i}, this)">${opt}</div>`;
+      });
+      if (currentQ === questions.length - 1) {
+        html += `<button class="btn" onclick="submitTest()">查看结果</button>`;
+      } else {
+        html += `<button class="btn" onclick="nextQuestion()">下一题</button>`;
+      }
+      document.getElementById("questions").innerHTML = html;
+    }
+
+    function selectOption(i, el) {
+      el.parentElement.querySelectorAll(".option").forEach(o => o.classList.remove("selected"));
+      el.classList.add("selected");
+      scores[currentQ] = i;
+    }
+
+    function nextQuestion() {
+      if (scores[currentQ] === undefined) {
+        alert("请先选择一个答案哦~");
+        return;
+      }
+      currentQ++;
+      renderQuestion();
+    }
+
+    function submitTest() {
+      if (scores.includes(undefined)) {
+        alert("请完成所有题目再提交哦~");
+        return;
+      }
+      const counts = [0, 0, 0, 0];
+      scores.forEach(i => counts[i]++);
+      const maxIdx = counts.indexOf(Math.max(...counts));
+      document.getElementById("questions").style.display = "none";
+      document.getElementById("result").style.display = "block";
+      document.getElementById("resultTitle").textContent = results[maxIdx].t;
+      document.getElementById("resultText").textContent = results[maxIdx].txt;
+    }
+
+    function restartTest() {
+      currentQ = 0;
+      scores = [0, 0, 0, 0];
+      document.getElementById("result").style.display = "none";
+      document.getElementById("start").style.display = "block";
+    }
+
+    function copyResult() {
+      const title = document.getElementById("resultTitle").textContent;
+      const text = document.getElementById("resultText").textContent;
+      const content = `我的多巴胺测试结果：\n${title}\n${text}`;
+      navigator.clipboard.writeText(content).then(() => {
+        alert("结果已复制，快去分享给朋友吧~");
+      }).catch(() => {
+        alert("复制失败啦，你可以手动复制结果哦");
+      });
+    }
+  </script>
+</body>
+</html>
